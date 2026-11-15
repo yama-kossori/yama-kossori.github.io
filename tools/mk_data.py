@@ -65,6 +65,7 @@ OWN_TOURS = [
     (r"Life is Beautiful 2024", "Life is Beautiful 2024", "大阪・東京のホール公演。東京公演の全編は「アダルトチックチルドレン」の Blu-ray 付きの盤に収録。"),
     (r"the meaning of life TOUR 2025", "the meaning of life TOUR 2025", "4th アルバム『; semicolon』を携えた全国ツアー。"),
     (r"versus the night 2\.0", "CLUB yama 会員限定ライブ「versus the night 2.0」", "ファンクラブ会員限定のライブ。"),
+    (r"versus the night 3\.0", "CLUB yama 会員限定ライブ「versus the night 3.0」", "ファンクラブ会員限定の東名阪ツアー。名古屋・大阪・東京（昼夜）の 3 都市。"),
     (r"C\.U\.Tリリースツアー", "yama C.U.T リリースツアー「羽化」", "EP『C.U.T』のリリースツアー（全 6 公演）。"),
 ]
 TV = re.compile(r"CDTV|音楽の日|FNS|MUSIC STATION|ミュージックステーション")

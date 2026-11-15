@@ -2378,5 +2378,25 @@
    "dot"
   ],
   "x": "https://x.com/douhwe/status/2117822462071373830"
+ },
+ {
+  "date": "2026-11-05",
+  "cat": "live",
+  "title": "『CLUB yama 会員限定ライブ「versus the night 3.0」』",
+  "note": "ファンクラブ会員限定の東名阪ツアー。名古屋・大阪・東京（昼夜）の 3 都市。",
+  "big": false,
+  "shows": [
+   {
+    "date": "2026-11-05",
+    "place": "愛知県",
+    "venue": "名古屋CLUB QUATTRO"
+   },
+   {
+    "date": "2026-11-06",
+    "place": "大阪府",
+    "venue": "梅田CLUB QUATTRO"
+   }
+  ],
+  "x": "https://x.com/douhwe/status/2118938998286528862"
  }
 ]
