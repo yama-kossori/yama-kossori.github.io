@@ -2395,8 +2395,37 @@
     "date": "2026-11-06",
     "place": "大阪府",
     "venue": "梅田CLUB QUATTRO"
+   },
+   {
+    "date": "2026-11-17",
+    "place": "東京都",
+    "venue": "渋谷CLUB QUATTRO"
    }
   ],
   "x": "https://x.com/douhwe/status/2118938998286528862"
+ },
+ {
+  "date": "2026-11-17",
+  "cat": "milestone",
+  "title": "2027年からビジュアル変更を発表",
+  "note": "FC ツアー千秋楽の東京公演で、仮面と青髪の姿を 2027 年から変えると伝え、翌日に本人が気持ちをつづった文章を公開。",
+  "big": true,
+  "x": "https://x.com/douhwe/status/2123019387368092011"
+ },
+ {
+  "date": "2026-11-21",
+  "cat": "live",
+  "title": "「WONDERLIVET 2026」に出演",
+  "note": "韓国・WONDER STAGE at KINTEX HALL 7～10。",
+  "big": false,
+  "x": "https://x.com/yama_official0/status/2124086184737697812"
+ },
+ {
+  "date": "2026-11-25",
+  "cat": "release",
+  "title": "ライブアルバム『C.U.T Release Tour \"羽化\" at Zepp Haneda』配信",
+  "note": "2026 年 5 月のツアー最終日 Zepp Haneda 公演をまるごと収めたライブ盤で、新しいアレンジの「春を告げる」も入る。",
+  "big": false,
+  "x": "https://x.com/yama_official0/status/2123020008653733892"
  }
 ]
