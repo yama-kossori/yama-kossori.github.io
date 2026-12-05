@@ -23,8 +23,8 @@ SONGS = ["蛹", "色彩", "U and I", "TWILIGHT", "Remember", "midnight", "マジ
          "masquerade", "飛ぶ時", "Hanamushiro", "雫", "新星", "イノセント", "BURN", "doku", "Downtown", "希望論",
          "us", "Amairo", "タルト", "Blue Monday", "桃源郷", "愛を解く", "Ever", "真っ白", "アダルトチックチルドレン", "砂の城",
          "semicolon", "世界は美しいはずなんだ", "陽だまり", "Nagisa", "沫雪", "こだま", "オリジン", "MoonWalker", "独白", "パレットは透明",
-         "一寸の赤", "ライカ", "ストロボ", "ランニングアウト"]
-assert len(SONGS) == 64
+         "一寸の赤", "ライカ", "ストロボ", "ランニングアウト", "さよならは言わない", "眠れない夜に"]
+assert len(SONGS) == 66
 NOTE = {"behind the curtain partly performed": "幕の後ろで一部だけ", "TV ver.": "TV サイズ", "Vaundy cover": "Vaundy のカバー",
         "☆Taku Takahashi remix": "☆Taku Takahashi リミックス", "safmusic remix": "safmusic リミックス", "KO3 remix": "KO3 リミックス",
         "imase cover": "imase のカバー", "with Tatsuya Kitani": "キタニタツヤと", "THE FIRST TAKE version": "THE FIRST TAKE バージョン"}
