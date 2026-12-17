@@ -41,6 +41,11 @@ def vline(m):
     return f'<span class="vc">▶ {man(views(m))}再生</span>' if views(m) else ""
 
 
+def paren(a):
+    """添え書き。曲名に同じ言葉が入っていれば付けない"""
+    return "" if a[2] in a[1] else f"（{esc(a[2])}）"
+
+
 def body(items, groups, lead, note, question, date_label):
     """items: [(曲名, 添え書き, グループ, mv.json の項目)]、groups: [(グループ, ボタンの名前)]（1 種類以下なら絞り込みを出さない）"""
     seen, vs = set(), []
@@ -53,7 +58,7 @@ def body(items, groups, lead, note, question, date_label):
     stats = [x for x in stats if x[1]][:2]
     sh = "".join(f"<div><b>{n}</b>本が {man(t)}超え</div>" for t, n in stats)
     near = sorted(((v / t, nm, sub, t, t - v) for nm, sub, _, _, v in vs for t in [next(s for s in STEPS if s > v)] if v >= t * 0.8), key=lambda x: -x[0])
-    nh = "".join(f"<li><b>{esc(a[1])}</b>{"" if a[2] in a[1] else f"（{esc(a[2])}）"} — {man(a[3])}まで あと {man(a[4])}</li>" for a in near[:8])
+    nh = "".join(f"<li><b>{esc(a[1])}</b>{paren(a)} — {man(a[3])}まで あと {man(a[4])}</li>" for a in near[:8])
     rows = "".join(
         f'<li data-g="{g}"><span class="no">{i}</span><img src="https://i.ytimg.com/vi/{vid}/mqdefault.jpg" alt="" loading="lazy">'
         f'<span><b>{esc(nm)}</b><span class="tag">{esc(sub)}</span></span>'
