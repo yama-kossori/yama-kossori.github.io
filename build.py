@@ -45,6 +45,8 @@ ERAS = [
 ]
 CAT_PAGES = [("release", "リリース"), ("live", "ライブ・ツアー"), ("tieup", "タイアップ・テレビ")]
 
+import views_page as VP  # 再生回数（data/views.json は ~/knowledge-os/raw/ado_x/fan_sites.py が毎朝書き出す）
+
 esc = html.escape
 MV = json.load(open(os.path.join(ROOT, "data", "mv.json"), encoding="utf-8"))
 MAGS = sorted(json.load(open(os.path.join(ROOT, "data", "magazines.json"), encoding="utf-8")), key=lambda e: e["date"])  # 公式 X で告知された雑誌・Web インタビュー
@@ -166,7 +168,7 @@ def mv_card(k):
         nico = f'<a class="nl" href="{nico_url(m["nico"])}" target="_blank" rel="noopener">ニコニコ動画でも見る →</a>'
     return (f'<div class="mvw"><a class="mv{" nc" if svc != "YouTube" else ""}" href="{href}" target="_blank" rel="noopener">'
             f'<span class="th"><img src="{src}" alt="" loading="lazy"><i>▶</i></span>'
-            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small></span></a>{nico}</div>')
+            f'<span class="mt">{esc(m["title"])}<small>{where(m, svc)}</small>{VP.vline(m)}</span></a>{nico}</div>')
 
 
 TIEUP = {k: v for k, v in json.load(open(os.path.join(ROOT, "data", "tieup_videos.json"), encoding="utf-8")).items() if not k.startswith("_")}
@@ -260,7 +262,7 @@ def timeline(events, by_year=True):
 YEARS = sorted({e["date"][:4] for e in T})
 
 NAV = [("index.html", "部屋トップ"), ("timeline.html", "全部の年表"), ("era/hajimari.html", "歌ってみた時代"), ("covers.html", "歌ってみた"), ("magazines.html", "雑誌インタビュー"),
-       ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"), ("x.html", "公式Xまとめ"),
+       ("release.html", "リリース"), ("live.html", "ライブ"), ("tieup.html", "タイアップ"), ("mv.html", "MV"), ("views.html", "再生回数"), ("x.html", "公式Xまとめ"),
        ("schedule.html", "これからの予定"), ("about.html", "この部屋について")]
 
 CSS = """
@@ -374,12 +376,16 @@ footer{background:var(--hd);color:#c8cde0;font-size:13px;text-align:center;paddi
 """
 
 
+CSS += VP.CSS
+
+
 def sidebar():
     eras = "".join(f'<li><a href="{{R}}era/{e[0]}.html">{e[1]}</a></li>' for e in ERAS)
     years = "".join(f'<li><a href="{{R}}year/{y}.html">{y}年</a></li>' for y in YEARS)
     return f"""<aside class="side">
 <div class="box"><h2>🫧 この部屋について</h2><p class="note">yama さんの歩みを、2018年の歌ってみたから今まで、あなたと一緒にたどれる<b>非公式</b>の年表サイトです。ファンがこっそりつくり、毎月のできごとごとに書き足していきます。公式とは関係ありません。</p></div>
 <div class="box"><h2>🎤 歌ってみた</h2><p class="note">yama さんの歌声の原点を、投稿順にたどれます。</p><ul><li><a href="{{R}}covers.html">歌ってみた まとめ（{sum(1 for k in MV if k.startswith("cover:"))} 曲）</a></li></ul></div>
+<div class="box"><h2>▶ 再生回数</h2><p class="note">みんなで聴いてきた回数を、歌ってみたも一緒に毎朝記録しています。</p><ul><li><a href="{{R}}views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>📚 雑誌インタビュー</h2><p class="note">yama さんの言葉に、誌面や Web でも触れられます。公式 X で告知されたインタビューや対談をまとめました。</p><ul><li><a href="{{R}}magazines.html">雑誌インタビュー まとめ（{len(MAGS)} 件）</a></li></ul></div>
 <div class="box"><h2>🐦 公式Xまとめ</h2><p class="note">節目の瞬間を、公式の言葉でふり返れます。</p><ul><li><a href="{{R}}x.html">公式Xまとめ（{sum(1 for e in T if e.get("x"))} 件）</a></li></ul></div>
 <div class="box"><h2>🗺 時代でたどる</h2><ul>{eras}</ul></div>
@@ -580,7 +586,7 @@ def build():
         href, src, svc = link_of(m)
         by = f'<small style="display:block;font-weight:400;color:var(--sub)">{esc(m["by"])}</small>' if m.get("by") else ""
         d = f'<small style="color:var(--sub);font-size:12px">{fmt(m["yt_date"])}</small>' if m.get("yt_date") else ""
-        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}{d}</div>'
+        return f'<div><a href="{href}" target="_blank" rel="noopener"><img src="{src}" alt="" loading="lazy">{esc(m["title"])}</a>{by}{d}{VP.vline(m)}</div>'
     for kind, lead in [("オリジナル", "オリジナル曲の MV・リリックビデオ"), ("ライブ映像", "公式のライブ映像・スタジオライブ"),
                        ("feat", "feat.・BIN（各アーティストの公式動画）"), ("歌ってみた", "歌ってみた（カバー）")]:
         ms = sorted((m for m in MV.values() if m["kind"] == kind), key=lambda m: m.get("yt_date", ""))
@@ -589,6 +595,14 @@ def build():
     page("mv.html", "MV ギャラリー", "yama さんの MV・ライブ映像・feat.・歌ってみたを、YouTube 公式チャンネルへのリンクでまとめました。",
          '<section><h1>MV ギャラリー</h1><p class="lead">yama さんの歌声と、映像・イラストで曲の世界を形にした作り手の皆さんの表現を、まとめて楽しめます。サムネイルを押すと、YouTube（yama 公式チャンネル・各アーティスト公式）で動画が開きます。公開された順に並べています。あなたのお気に入りの MV は、どれですか？</p></section>' + "".join(sec),
          crumb=["MV ギャラリー"])
+
+    # 再生回数
+    if VP.VIEWS["yt"]:
+        vb, vn = VP.body([(re.sub(r"^[a-z]+:", "", k), m.get("by") or m["kind"], m["kind"], m) for k, m in MV.items() if m["kind"] != "タイアップ"],
+                         [("オリジナル", "オリジナル"), ("歌ってみた", "歌ってみた"), ("feat", "feat.・BIN"), ("ライブ映像", "ライブ映像")],
+                         "あなたがこっそり聴いた一回も、この数字のどこかに入っています。yama さんの MV・歌ってみた・feat.・ライブ映像 {n} 本の、YouTube の再生回数です。曲と映像を生んだ作り手の皆さんにも感謝を込めて。",
+                         "動画 1 本ずつの回数で、同じ曲の別の動画は足していません。", "あなたがいちばん多く再生した一曲は、どれですか？", fmt(VP.VIEWS["date"]))
+        page("views.html", "再生回数の記録", f"yama さんの MV・歌ってみた・feat.・ライブ映像 {vn} 本の YouTube の再生回数を、毎朝の数字で並べました。", vb, crumb=["再生回数の記録"])
 
     # 歌ってみた まとめ
     cov = sorted([(k, m) for k, m in MV.items() if k.startswith("cover:")], key=lambda x: x[1]["yt_date"])
@@ -600,7 +614,7 @@ def build():
             name = k[6:]
             first = ' <span class="tag">はじめての投稿</span>' if (k, m) == cov[0] else ""
             cards.append(f'<div class="c"><a href="{watch(m["id"])}" target="_blank" rel="noopener"><img src="{thumb_url(m["id"])}" alt="" loading="lazy"></a><div class="b"><b>{esc(name)}{first}</b>'
-                         f'<span class="d">{fmt(m["yt_date"])} 投稿</span><div class="ln"><a class="y" href="{watch(m["id"])}" target="_blank" rel="noopener">YouTube で見る</a></div></div></div>')
+                         f'<span class="d">{fmt(m["yt_date"])} 投稿</span>{VP.vline(m)}<div class="ln"><a class="y" href="{watch(m["id"])}" target="_blank" rel="noopener">YouTube で見る</a></div></div></div>')
         blocks.append(f'<section class="yb"><h2 class="yr" id="c{y}">{y}年 <small style="font-size:14px;color:var(--sub)">{len(cards)} 曲</small></h2><div class="cv">{"".join(cards)}</div></section>')
     total = len(cov)
     jump = " ".join(f'<a href="#c{y}">{y}</a>' for y in cyears)
