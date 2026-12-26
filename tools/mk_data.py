@@ -77,6 +77,7 @@ LIVE_VIDEOS = {"Versus The Night 0.0": ["live:あるいは映画のような（�
                "\"the meaning of life\" TOUR 2022": ["live:色彩（“the meaning of life“ TOUR 2022 at Zepp DiverCity 2022.10.8）", "live:くびったけ（“the meaning of life“ TOUR 2022 at Zepp DiverCity 2022.10.8）", "live:ライカ（“the meaning of life“ TOUR 2022 at Zepp DiverCity 2022.10.8）"],
                "夜と閃き": ["live:新星（acoustic live tour 2023 “夜と閃き“ at GORILLA HALL OSAKA）"],
                "\"the meaning of life\" TOUR 2024": ["live:色彩（the meaning of life）"],
+               "versus the night 3.0": ["live:mountain（versus the night 3.0）"],
                "\"the meaning of life\" TOUR 2021": ["live:春を告げる（ライブ映像）", "live:麻痺（ライブ映像）"]}
 
 
@@ -92,7 +93,8 @@ def mk_mv():
             continue
         if re.search(r"teaser|Teaser|ティザー|トレーラー|Trailer|PV$| PV|TV SPOT", t):
             continue
-        if re.search(r"Official Live Video|Studio Live|ACOUSTIC LIVE|配信ライブ|配信LIVE」|from “the meaning|億回再生記念", t):
+        if re.search(r"Official Live Video|Studio Live|ACOUSTIC LIVE|配信ライブ|配信LIVE」|from “the meaning|億回再生記念|』\s*Live Video", t):
+            t = re.sub(r"『(.+?)\s*\(\s*(.+?)\s*\)』\s*Live Video", r"『\1』Live Video (\2)", t)  # 曲名の中に公演名が入る形
             m = re.search(r"『(.+?)』|「(.+?)」", t)
             if m:
                 song = m.group(1) or m.group(2)

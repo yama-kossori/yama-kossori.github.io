@@ -2402,6 +2402,9 @@
     "venue": "渋谷CLUB QUATTRO"
    }
   ],
+  "videos": [
+   "live:mountain（versus the night 3.0）"
+  ],
   "x": "https://x.com/douhwe/status/2118938998286528862"
  },
  {
@@ -2485,5 +2488,32 @@
   "note": "2027 年のビジュアル変更を前に、yama さんが仮面を外す理由をじっくり語る動画。",
   "big": false,
   "x": "https://x.com/yama_official0/status/2133897732989555071"
+ },
+ {
+  "date": "2026-12-24",
+  "cat": "media",
+  "title": "精神科医・名越康文さんとの対談【前編】を公開",
+  "note": "名越さんの公式 YouTube に出演。仮面を外す前に聞いておきたかったことを、yama さんが尋ねていく。",
+  "big": false,
+  "x": "https://x.com/yama_official0/status/2136008512295886891"
+ },
+ {
+  "date": "2026-12-24",
+  "cat": "youtube",
+  "title": "「mountain」のライブ映像を公開",
+  "note": "11 月 17 日の FC 限定ライブ「versus the night 3.0」東京公演から、ピアノアコースティック版をクリスマスプレゼントとして公開。",
+  "big": false,
+  "videos": [
+   "live:mountain（versus the night 3.0）"
+  ],
+  "x": "https://x.com/yama_official0/status/2136043344589709502"
+ },
+ {
+  "date": "2026-12-26",
+  "cat": "media",
+  "title": "名越康文さんとの対談【中編・後編】を公開",
+  "note": "中編は名越さんのチャンネル、後編は yama さんの公式 YouTube で続けて公開。後編では心理学から仮面をひも解いた。",
+  "big": false,
+  "x": "https://x.com/yama_official0/status/2136761640792346832"
  }
 ]
